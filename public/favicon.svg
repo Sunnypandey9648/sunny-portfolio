@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#050810"/>
+  <text x="50" y="35" text-anchor="middle" font-family="monospace" font-size="22" fill="#00d4ff">&lt;</text>
+  <text x="50" y="62" text-anchor="middle" font-family="monospace" font-weight="700" font-size="26" fill="white">SP</text>
+  <text x="50" y="82" text-anchor="middle" font-family="monospace" font-size="18" fill="#00d4ff">/&gt;</text>
+</svg>

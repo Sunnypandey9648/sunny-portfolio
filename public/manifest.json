@@ -1,0 +1,16 @@
+{
+  "name": "Sunny Pandey - Portfolio",
+  "short_name": "SP Portfolio",
+  "description": "Senior Full Stack Developer & Team Lead Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060e",
+  "theme_color": "#04060e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

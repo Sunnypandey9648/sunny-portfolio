@@ -1,0 +1,239 @@
+/* ===== Skills Section ===== */
+.skills {
+  background: var(--bg-secondary);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(0,212,255,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.04) 0%, transparent 50%);
+}
+
+.skills__header {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skills__header.animate-in { opacity: 1; transform: none; }
+
+/* ===== Skill Orbit ===== */
+.skill-orbit {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 2rem auto 3.5rem;
+}
+
+.skill-orbit__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+  line-height: 1.2;
+  z-index: 2;
+}
+
+.skill-orbit__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed var(--border-subtle);
+  animation: spin-slow 30s linear infinite;
+}
+
+.skill-orbit__ring--1 {
+  inset: 30px;
+  animation-duration: 25s;
+}
+
+.skill-orbit__ring--2 {
+  inset: 0;
+  animation-duration: 35s;
+  animation-direction: reverse;
+}
+
+.skill-orbit__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--orbit-color, var(--border-subtle));
+  color: var(--orbit-color, var(--text-secondary));
+  white-space: nowrap;
+  transform: rotate(var(--orbit-angle)) translateX(calc(50% + 40px)) rotate(calc(-1 * var(--orbit-angle)));
+  cursor: default;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: counter-spin 30s linear infinite;
+}
+
+.skill-orbit__ring--1 .skill-orbit__item {
+  transform: rotate(var(--orbit-angle)) translateX(75px) rotate(calc(-1 * var(--orbit-angle)));
+  animation-duration: 25s;
+}
+
+.skill-orbit__ring--2 .skill-orbit__item {
+  transform: rotate(var(--orbit-angle)) translateX(130px) rotate(calc(-1 * var(--orbit-angle)));
+  animation-duration: 35s;
+  animation-direction: reverse;
+}
+
+@keyframes counter-spin {
+  from { }
+  to { }
+}
+
+@media (max-width: 600px) {
+  .skill-orbit {
+    width: 260px;
+    height: 260px;
+  }
+  .skill-orbit__ring--1 .skill-orbit__item {
+    transform: rotate(var(--orbit-angle)) translateX(60px) rotate(calc(-1 * var(--orbit-angle)));
+  }
+  .skill-orbit__ring--2 .skill-orbit__item {
+    transform: rotate(var(--orbit-angle)) translateX(105px) rotate(calc(-1 * var(--orbit-angle)));
+  }
+}
+
+/* ===== Mosaic Grid ===== */
+.skills__mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+/* ===== Category Card ===== */
+.scat {
+  position: relative;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+}
+.scat.animate-in {
+  opacity: 1;
+  transform: none;
+}
+
+.scat__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--cat-color);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.scat:hover {
+  border-color: var(--cat-color);
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.3),
+    0 0 40px var(--cat-glow);
+}
+.scat:hover .scat__accent {
+  opacity: 1;
+  height: 3px;
+  box-shadow: 0 0 14px var(--cat-color);
+}
+
+/* ===== Card Header ===== */
+.scat__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.scat__icon {
+  font-size: 1.5rem;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cat-glow);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.scat:hover .scat__icon {
+  transform: scale(1.1) rotate(-6deg);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 0 16px var(--cat-glow);
+}
+
+.scat__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* ===== Skill Tags ===== */
+.scat__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.scat__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+  cursor: default;
+  white-space: nowrap;
+}
+.scat__tag:hover {
+  color: var(--cat-color);
+  border-color: var(--cat-color);
+  background: var(--cat-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .skills__mosaic { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .skills__mosaic { grid-template-columns: 1fr; gap: 1rem; }
+  .scat { padding: 1.35rem; }
+  .scat__title { font-size: 0.9rem; }
+  .scat__tag { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+}
