@@ -8,8 +8,7 @@
   "dev": "vite",
   "build": "tsc --noEmit && vite build",
   "preview": "vite preview",
-  "typecheck": "tsc --noEmit",
-  "deploy": "gh-pages -d dist"
+  "typecheck": "tsc --noEmit"
 },
   "dependencies": {
     "clsx": "^2.1.0",
