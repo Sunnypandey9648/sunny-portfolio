@@ -1,0 +1,456 @@
+/* ===== Overlay ===== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 20, 0.85);
+  backdrop-filter: blur(12px);
+  animation: welcomeFadeIn 0.5s ease-out;
+  overflow: hidden;
+}
+
+.welcome-overlay--closing {
+  animation: welcomeFadeOut 0.5s ease-in forwards;
+}
+
+@keyframes welcomeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcomeFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ===== Confetti ===== */
+.welcome-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.welcome-confetti__piece {
+  position: absolute;
+  top: -10px;
+  left: var(--conf-x);
+  width: 10px;
+  height: 10px;
+  background: var(--conf-color);
+  border-radius: 2px;
+  animation: confettiFall var(--conf-duration) var(--conf-delay) ease-out forwards;
+  transform: rotate(var(--conf-rotate));
+  opacity: 0;
+}
+
+.welcome-confetti__piece:nth-child(odd) {
+  width: 8px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(0);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg) scale(0.5);
+  }
+}
+
+/* ===== Floating Petals ===== */
+.welcome-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.welcome-petal {
+  position: absolute;
+  top: -30px;
+  left: var(--petal-x);
+  font-size: var(--petal-size);
+  animation: petalFall var(--petal-duration) var(--petal-delay) ease-in-out infinite;
+  opacity: 0.8;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  100% {
+    transform: translateY(100vh) rotate(360deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* ===== Floating Stars ===== */
+.welcome-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.welcome-star {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  font-size: 14px;
+  animation: starFloat var(--star-duration) var(--star-delay) ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-15px);
+  }
+}
+
+/* ===== Mini Fireworks ===== */
+.welcome-firework {
+  position: absolute;
+  left: var(--fw-x);
+  top: var(--fw-y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fw-color);
+  animation: fireworkBurst 2s var(--fw-delay) ease-out infinite;
+  box-shadow: 0 0 6px var(--fw-color), 0 0 12px var(--fw-color);
+}
+
+@keyframes fireworkBurst {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+    box-shadow: 0 0 0 0 var(--fw-color);
+  }
+  20% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    box-shadow:
+      20px -20px 0 var(--fw-color),
+      -20px -20px 0 var(--fw-color),
+      20px 20px 0 var(--fw-color),
+      -20px 20px 0 var(--fw-color),
+      0 -30px 0 var(--fw-color),
+      0 30px 0 var(--fw-color),
+      30px 0 0 var(--fw-color),
+      -30px 0 0 var(--fw-color);
+    opacity: 0.8;
+  }
+  100% {
+    box-shadow:
+      40px -40px 0 transparent,
+      -40px -40px 0 transparent,
+      40px 40px 0 transparent,
+      -40px 40px 0 transparent,
+      0 -50px 0 transparent,
+      0 50px 0 transparent,
+      50px 0 0 transparent,
+      -50px 0 0 transparent;
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ===== Card ===== */
+.welcome-card {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  padding: 2.5rem 2rem;
+  border-radius: 24px;
+  background: rgba(15, 15, 35, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.2),
+    0 0 80px rgba(0, 212, 255, 0.1),
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+  animation: cardZoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  overflow: hidden;
+}
+
+.welcome-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #8b5cf6, #00d4ff, #f59e0b, #ec4899, #8b5cf6);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: borderGlow 4s ease infinite;
+  opacity: 0.6;
+}
+
+.welcome-card::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 23px;
+  background: rgba(15, 15, 35, 0.9);
+  z-index: -1;
+}
+
+@keyframes cardZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.welcome-card--closing {
+  animation: cardZoomOut 0.4s ease-in forwards;
+}
+
+@keyframes cardZoomOut {
+  to {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ===== Close Button ===== */
+.welcome-card__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.welcome-card__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* ===== Rocket ===== */
+.welcome-rocket {
+  position: absolute;
+  top: 20%;
+  left: -30px;
+  font-size: 1.5rem;
+  animation: rocketFly 3s 1s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes rocketFly {
+  0% { left: -30px; top: 60%; opacity: 0; transform: rotate(-30deg); }
+  10% { opacity: 1; }
+  50% { left: 110%; top: 10%; opacity: 1; transform: rotate(-30deg); }
+  51% { opacity: 0; }
+  100% { opacity: 0; left: 110%; }
+}
+
+/* ===== Sparkles Ring ===== */
+.welcome-sparkles {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.welcome-sparkle {
+  position: absolute;
+  font-size: 0.9rem;
+  animation: sparkleRotate 4s var(--sparkle-delay) linear infinite;
+  transform: rotate(var(--sparkle-angle)) translateX(160px) rotate(calc(-1 * var(--sparkle-angle)));
+}
+
+@keyframes sparkleRotate {
+  from { opacity: 0.4; transform: rotate(var(--sparkle-angle)) translateX(160px) scale(0.8); }
+  50% { opacity: 1; transform: rotate(calc(var(--sparkle-angle) + 180deg)) translateX(160px) scale(1.3); }
+  to { opacity: 0.4; transform: rotate(calc(var(--sparkle-angle) + 360deg)) translateX(160px) scale(0.8); }
+}
+
+/* ===== Content ===== */
+.welcome-card__emojis-top,
+.welcome-card__emojis-bottom {
+  font-size: 1.3rem;
+  letter-spacing: 8px;
+  margin: 0.5rem 0;
+  animation: emojiPulse 2s ease-in-out infinite;
+}
+
+@keyframes emojiPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.welcome-card__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 1rem 0 0.75rem;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.welcome-card__name {
+  background: linear-gradient(135deg, #00d4ff, #8b5cf6, #f59e0b);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: nameShimmer 3s ease infinite;
+}
+
+@keyframes nameShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.welcome-card__subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0.5rem 0;
+  min-height: 1.6em;
+  font-weight: 500;
+}
+
+.welcome-card__cursor {
+  animation: blink 0.8s step-end infinite;
+  color: #00d4ff;
+  font-weight: 300;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.welcome-card__tagline {
+  font-size: 0.95rem;
+  color: #8b5cf6;
+  font-weight: 600;
+  margin: 1rem 0;
+  animation: taglinePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes taglinePulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); text-shadow: 0 0 0 transparent; }
+  50% { opacity: 1; transform: scale(1.03); text-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
+}
+
+/* ===== Enter Button ===== */
+.welcome-card__enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #00d4ff);
+  box-shadow:
+    0 4px 20px rgba(139, 92, 246, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: enterBtnPulse 2s 2s ease-in-out infinite;
+}
+
+.welcome-card__enter:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    0 8px 32px rgba(139, 92, 246, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes enterBtnPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 4px 30px rgba(139, 92, 246, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 212, 255, 0.2); }
+}
+
+/* ===== Light Theme ===== */
+[data-theme="light"] .welcome-overlay {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="light"] .welcome-card {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .welcome-card::after {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="light"] .welcome-card__title {
+  color: #1a1a2e;
+}
+
+[data-theme="light"] .welcome-card__subtitle {
+  color: #333;
+}
+
+[data-theme="light"] .welcome-card__close {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.04);
+  color: #666;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .welcome-card {
+    padding: 2rem 1.5rem;
+    max-width: 340px;
+  }
+
+  .welcome-card__title {
+    font-size: 1.3rem;
+  }
+
+  .welcome-sparkle {
+    transform: rotate(var(--sparkle-angle)) translateX(120px) rotate(calc(-1 * var(--sparkle-angle)));
+  }
+}

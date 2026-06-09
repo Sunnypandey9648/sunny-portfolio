@@ -14,6 +14,7 @@ import Publications from '@/components/sections/Publications';
 import Awards from '@/components/sections/Awards';
 import Contact from '@/components/sections/Contact';
 import Services from '@/components/sections/Services';
+import GenAI from '@/components/sections/GenAI';
 import Education from '@/components/sections/Education';
 import GitHub from '@/components/sections/GitHub';
 import ScrollProgress from '@/components/ui/ScrollProgress';
@@ -21,6 +22,7 @@ import BackToTop from '@/components/ui/BackToTop';
 import Chatbot from '@/components/ui/Chatbot';
 import CustomCursor from '@/components/ui/CustomCursor';
 import CommandPalette from '@/components/ui/CommandPalette';
+import WelcomePopup from '@/components/ui/WelcomePopup';
 import { useScrollspy } from '@/hooks/useScrollspy';
 
 const NotFound = lazy(() => import('@/components/pages/NotFound'));
@@ -32,6 +34,7 @@ const SECTIONS: string[] = [
   'experience',
   'projects',
   'services',
+  'genai',
   'testimonials',
   'certifications',
   'publications',
@@ -63,6 +66,7 @@ const Portfolio: FC = () => {
 
   return (
     <>
+      <WelcomePopup />
       <CustomCursor />
       <CommandPalette />
       <ScrollProgress />
@@ -76,6 +80,7 @@ const Portfolio: FC = () => {
         <Experience />
         <Projects />
         <Services />
+        <GenAI />
         <Testimonials />
         <Certifications />
         <Publications />

@@ -17,6 +17,7 @@ export const personalInfo: PersonalInfo = {
     'Full Stack Architect',
     '.NET Core & Microservices',
     'Cloud-Native (AWS/Azure)',
+    'GenAI: LLMs, RAG, AI Agents & More',
     'AI-Enabled Applications',
   ],
   email: 'sunnypandey2017@gmail.com',
@@ -125,7 +126,8 @@ export const skills: Skills = {
   tools: [
     'Postman', 'JIRA', 'SonarQube', 'Sentry', 'Power BI',
     'GitHub Actions', 'Git/SVN', 'npm/Webpack', 'NuGet',
-    'ChatGPT', 'GitHub Copilot', 'Claude AI', 'CKEditor', 'Form.io',
+    'ChatGPT', 'GitHub Copilot', 'Claude AI', 'LangChain', 'Hugging Face',
+    'CKEditor', 'Form.io',
   ],
 };
 
@@ -305,5 +307,6 @@ export const techMarquee: string[] = [
   'Angular', 'React', 'ASP.NET Core', 'TypeScript', 'C#',
   'Azure', 'Docker', 'SQL Server', 'MongoDB', 'CI/CD',
   'REST API', 'Microservices', 'RxJS', 'EF Core', 'RBAC',
-  'SaaS', 'Power BI', 'GitHub Actions', 'JIRA', 'Postman',
+  'LLMs', 'RAG', 'AI Agents', 'Vector DB', 'Prompt Engineering',
+  'SaaS', 'Power BI', 'GitHub Actions', 'LangChain', 'MCP',
 ];

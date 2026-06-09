@@ -76,11 +76,18 @@ const categories: SkillCategory[] = [
     skills: ['npm', 'Webpack', 'Babel', 'NuGet'],
   },
   {
+    title: 'GenAI & LLM Engineering',
+    icon: '🧠',
+    color: '#8b5cf6',
+    glow: 'rgba(139,92,246,0.15)',
+    skills: ['LLMs (GPT-4, Gemini, Llama)', 'RAG (Retrieval-Augmented Generation)', 'AI Agents & Tool Calling', 'Prompt Engineering', 'Vector Databases (Pinecone, ChromaDB)', 'MCP (Model Context Protocol)', 'Fine-Tuning (LoRA, QLoRA)', 'LLMOps & Observability'],
+  },
+  {
     title: 'AI Productivity Tools',
     icon: '🤖',
     color: '#ec4899',
     glow: 'rgba(236,72,153,0.15)',
-    skills: ['ChatGPT', 'Claude AI', 'GitHub Copilot', 'AI-Assisted Development Tools'],
+    skills: ['ChatGPT', 'Claude AI', 'GitHub Copilot', 'LangChain', 'Hugging Face', 'Vercel AI SDK'],
   },
   {
     title: 'Professional Competencies',

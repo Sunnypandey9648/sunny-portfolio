@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, type FC, type FormEvent } from 'react';
+import { aiService } from '@/services/ai.service';
 import './Chatbot.css';
 
 interface Message {
@@ -6,109 +7,17 @@ interface Message {
   text: string;
   sender: 'bot' | 'user';
   timestamp: Date;
+  source?: string;
 }
-
-interface QA {
-  keywords: string[];
-  response: string;
-}
-
-const knowledgeBase: QA[] = [
-  {
-    keywords: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good evening'],
-    response: "Hey there! 👋 I'm Sunny's portfolio assistant. Ask me anything about his skills, experience, projects, or certifications!",
-  },
-  {
-    keywords: ['who', 'about', 'introduction', 'yourself', 'sunny'],
-    response: "Sunny Pandey is a Team Lead @ NeoSOFT and Senior ASP.Net Core Developer with 5+ years of experience. He specializes in building dynamic front-end apps with Angular & React, robust back-end solutions with .NET Core, and manages cloud deployments on AWS & Azure.",
-  },
-  {
-    keywords: ['skill', 'tech', 'stack', 'technology', 'programming', 'language'],
-    response: "Sunny's tech stack includes:\n• **Frontend**: Angular, React.js, TypeScript, RxJS, Tailwind CSS\n• **Backend**: ASP.NET Core, Web API, Entity Framework, LINQ\n• **Cloud**: Azure, AWS, Docker, CI/CD\n• **Databases**: SQL Server, MongoDB\n• **AI Tools**: ChatGPT, GitHub Copilot, Claude AI",
-  },
-  {
-    keywords: ['experience', 'work', 'job', 'career', 'company', 'neosoft', 'manupatra', 'bursys'],
-    response: "Sunny has 5+ years of professional experience:\n• **NeoSOFT** (Apr 2024 – Present) — Team Lead / Senior Software Engineer\n• **Manupatra** (Feb 2023 – Apr 2024) — Senior Software Developer\n• **Bursys Infotech** (Apr 2021 – Feb 2023) — Software Engineer\n\nHe has delivered 20+ projects across SaaS, Healthcare, HR Tech, and Legal Tech domains.",
-  },
-  {
-    keywords: ['project', 'portfolio', 'built', 'developed', 'mainspring', 'pms', 'rcm', 'hrms', 'manucontract', 'fieldequip'],
-    response: "Key projects Sunny has delivered:\n• **Mainspring** — Multi-Tenant SaaS Platform (React, .NET Core, AWS)\n• **PMS** — Performance Management for IREDA (Angular, Azure AD)\n• **RCM System** — Healthcare Revenue Cycle Management\n• **HRMS** — HR Platform with payroll & recruitment\n• **Manucontract** — AI-powered Contract Management\n• **FieldEquip** — SaaS Field Service Management",
-  },
-  {
-    keywords: ['education', 'degree', 'college', 'university', 'btech', 'b.tech'],
-    response: "Sunny holds a **B.Tech in Computer Science & Engineering** from Dr. A.P.J. Abdul Kalam Technical University, Lucknow (2016–2020) with a **CGPA of 8.9/10**.",
-  },
-  {
-    keywords: ['certificate', 'certification', 'course', 'coursera', 'udemy', 'license'],
-    response: "Sunny has earned **16 professional certifications** including:\n• ASP.NET Specialization (Board Infinity)\n• Data Structures & Algorithms (UC San Diego)\n• Front-End Developer Certificate (Meta)\n• Angular Complete Guide (Udemy)\n• UX Design (Google)\n• AI for Everyone (DeepLearning.AI)\n...and many more from Coursera, Udemy & Google!",
-  },
-  {
-    keywords: ['contact', 'email', 'reach', 'hire', 'connect', 'phone'],
-    response: "You can reach Sunny at:\n• **Email**: sunnypandey2017@gmail.com\n• **Phone**: +91-9648842336\n• **LinkedIn**: linkedin.com/in/sunny-pandey-36b632148\n• **GitHub**: github.com/sunnypandey\n• **Location**: Noida, Uttar Pradesh, India",
-  },
-  {
-    keywords: ['resume', 'cv', 'download'],
-    response: "You can download Sunny's resume by clicking the **Resume** button in the navigation bar, or use the direct link on the hero section. It's available as a PDF!",
-  },
-  {
-    keywords: ['angular', 'react', 'frontend', 'front-end'],
-    response: "Sunny is an expert in both **Angular** and **React.js**! He has:\n• Led Angular 11 → 15 migration at Manupatra\n• Built React-based SaaS platforms at NeoSOFT\n• Experience with RxJS, state management, lazy loading, and code splitting\n• Meta's Front-End Developer Professional Certificate",
-  },
-  {
-    keywords: ['dotnet', '.net', 'asp.net', 'backend', 'back-end', 'api', 'csharp', 'c#'],
-    response: "Sunny is a **.NET Core specialist** with deep expertise in:\n• ASP.NET Core Web API & MVC\n• Entity Framework Core & LINQ\n• RESTful API architecture\n• Microservices design patterns\n• SignalR for real-time features\n• He has a Coursera ASP.NET Specialization certification!",
-  },
-  {
-    keywords: ['cloud', 'azure', 'aws', 'devops', 'docker', 'ci/cd', 'deploy'],
-    response: "Sunny's Cloud & DevOps skills include:\n• **Microsoft Azure** & Azure DevOps\n• **AWS** (S3, EC2 fundamentals)\n• **Docker** containerization\n• CI/CD pipeline implementation with GitHub Actions\n• IIS Server configuration & production deployments\n• Zero-downtime release strategies",
-  },
-  {
-    keywords: ['award', 'honor', 'achievement', 'hackathon', 'competition'],
-    response: "Sunny's achievements include:\n• Hackathon & Blind Coding at BITS Pilani APOGEE\n• 1st Position — Blockchain Presentation at IILM IGNITE\n• 1st Position — Long Jump at IILM Sports Fest\n• 3rd Rank — Dr. Abdul Kalam Zonal Fest (G.L. Bajaj)\n• National Conference on Emerging Trends in Electronics & IT",
-  },
-  {
-    keywords: ['ai', 'artificial intelligence', 'openai', 'machine learning', 'ml'],
-    response: "Sunny explores **OpenAI-based solutions** to build intelligent applications. He holds certifications in:\n• AI for Everyone (DeepLearning.AI)\n• Getting Started with AWS Machine Learning\nHe also uses AI productivity tools like ChatGPT, GitHub Copilot, and Claude AI in daily development.",
-  },
-  {
-    keywords: ['available', 'hire', 'freelance', 'opportunity', 'open'],
-    response: "Yes! Sunny is **open to new opportunities**. He's available for full-time roles, freelance projects, and consulting. Feel free to reach out via email at sunnypandey2017@gmail.com or through the Contact section! 🚀",
-  },
-  {
-    keywords: ['thank', 'thanks', 'bye', 'goodbye'],
-    response: "You're welcome! 😊 Feel free to come back anytime. You can also reach Sunny directly via the Contact section. Have a great day!",
-  },
-];
 
 const SUGGESTIONS = [
-  "Who is Sunny?",
-  "What are his skills?",
+  "What GenAI skills does Sunny have?",
+  "Tell me about his projects",
+  "How is this chatbot built?",
+  "What's his tech stack?",
   "Work experience?",
-  "Projects built?",
-  "Certifications?",
   "How to contact?",
 ];
-
-function findResponse(input: string): string {
-  const lower = input.toLowerCase();
-  let bestMatch: QA | null = null;
-  let bestScore = 0;
-
-  for (const qa of knowledgeBase) {
-    let score = 0;
-    for (const kw of qa.keywords) {
-      if (lower.includes(kw)) score++;
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestMatch = qa;
-    }
-  }
-
-  if (bestMatch && bestScore > 0) return bestMatch.response;
-
-  return "I'm not sure about that, but you can ask me about Sunny's **skills**, **experience**, **projects**, **certifications**, **education**, or **contact info**! 😊";
-}
 
 function formatMessage(text: string): string {
   return text
@@ -121,13 +30,15 @@ const Chatbot: FC = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 0,
-      text: "Hi! 👋 I'm Sunny's portfolio assistant. Ask me anything about his skills, experience, projects, or certifications!",
+      text: "Hi! 👋 I'm Sunny's **AI-powered** portfolio assistant, built with **RAG**, **LLM integration**, and **Prompt Engineering**. Ask me anything about his skills, experience, projects, or GenAI expertise!",
       sender: 'bot',
       timestamp: new Date(),
+      source: 'System',
     },
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [showStats, setShowStats] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -139,7 +50,7 @@ const Chatbot: FC = () => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  const sendMessage = (text: string) => {
+  const sendMessage = async (text: string) => {
     if (!text.trim()) return;
 
     const userMsg: Message = {
@@ -153,18 +64,28 @@ const Chatbot: FC = () => {
     setInput('');
     setIsTyping(true);
 
-    const delay = 600 + Math.random() * 800;
-    setTimeout(() => {
-      const response = findResponse(text);
+    try {
+      const response = await aiService.chat(text);
       const botMsg: Message = {
         id: Date.now() + 1,
-        text: response,
+        text: response.text,
         sender: 'bot',
         timestamp: new Date(),
+        source: response.source,
       };
       setMessages((prev) => [...prev, botMsg]);
+    } catch {
+      const errorMsg: Message = {
+        id: Date.now() + 1,
+        text: "Sorry, I encountered an error. Please try again! You can ask about Sunny's **skills**, **projects**, or **GenAI expertise**.",
+        sender: 'bot',
+        timestamp: new Date(),
+        source: 'Error Handler',
+      };
+      setMessages((prev) => [...prev, errorMsg]);
+    } finally {
       setIsTyping(false);
-    }, delay);
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -177,23 +98,26 @@ const Chatbot: FC = () => {
   };
 
   const clearChat = () => {
+    aiService.clearHistory();
     setMessages([
       {
         id: Date.now(),
-        text: "Chat cleared! 👋 Ask me anything about Sunny's skills, experience, projects, or certifications!",
+        text: "Chat cleared! 👋 I'm ready for new questions. Ask me about Sunny's **GenAI expertise**, **projects**, or **skills**!",
         sender: 'bot',
         timestamp: new Date(),
+        source: 'System',
       },
     ]);
   };
 
+  const stats = aiService.getStats();
+
   return (
     <>
-      {/* Floating toggle button */}
       <button
         className={`chatbot-toggle ${isOpen ? 'chatbot-toggle--open' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle chatbot"
+        aria-label="Toggle AI chatbot"
       >
         {isOpen ? (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -208,17 +132,28 @@ const Chatbot: FC = () => {
         {!isOpen && <span className="chatbot-toggle__pulse" />}
       </button>
 
-      {/* Chat window */}
       <div className={`chatbot ${isOpen ? 'chatbot--open' : ''}`}>
         <div className="chatbot__header">
           <div className="chatbot__header-avatar">
-            <img src="/sunny-pandey.png" alt="Sunny" />
+            <div className="chatbot__header-ai-icon">🤖</div>
             <span className="chatbot__header-online" />
           </div>
           <div className="chatbot__header-info">
-            <div className="chatbot__header-name">Sunny's Assistant</div>
-            <div className="chatbot__header-status">Online • Ask me anything</div>
+            <div className="chatbot__header-name">AI Assistant</div>
+            <div className="chatbot__header-status">
+              Powered by RAG + LLM • {stats.modelBackend}
+            </div>
           </div>
+          <button
+            className="chatbot__header-btn"
+            onClick={() => setShowStats(!showStats)}
+            aria-label="AI Stats"
+            title="AI Stats"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>
+          </button>
           <button className="chatbot__header-btn" onClick={clearChat} aria-label="Clear chat" title="Clear chat">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="3 6 5 6 21 6" />
@@ -233,19 +168,45 @@ const Chatbot: FC = () => {
           </button>
         </div>
 
+        {showStats && (
+          <div className="chatbot__stats">
+            <div className="chatbot__stat">
+              <span className="chatbot__stat-label">Model</span>
+              <span className="chatbot__stat-value">{stats.modelBackend}</span>
+            </div>
+            <div className="chatbot__stat">
+              <span className="chatbot__stat-label">RAG Chunks</span>
+              <span className="chatbot__stat-value">{stats.ragChunks}</span>
+            </div>
+            <div className="chatbot__stat">
+              <span className="chatbot__stat-label">Messages</span>
+              <span className="chatbot__stat-value">{stats.messagesProcessed}</span>
+            </div>
+            <div className="chatbot__stat">
+              <span className="chatbot__stat-label">Vector Dims</span>
+              <span className="chatbot__stat-value">{stats.vectorDimensions}</span>
+            </div>
+          </div>
+        )}
+
         <div className="chatbot__messages">
           {messages.map((msg) => (
             <div key={msg.id} className={`chatbot__msg chatbot__msg--${msg.sender}`}>
               {msg.sender === 'bot' && (
                 <div className="chatbot__msg-avatar">
-                  <img src="/sunny-pandey.png" alt="" />
+                  <span>🤖</span>
                 </div>
               )}
               <div className="chatbot__msg-bubble">
                 <div dangerouslySetInnerHTML={{ __html: formatMessage(msg.text) }} />
-                <span className="chatbot__msg-time">
-                  {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </span>
+                <div className="chatbot__msg-meta">
+                  <span className="chatbot__msg-time">
+                    {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                  {msg.source && msg.sender === 'bot' && (
+                    <span className="chatbot__msg-source">{msg.source}</span>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -253,7 +214,7 @@ const Chatbot: FC = () => {
           {isTyping && (
             <div className="chatbot__msg chatbot__msg--bot">
               <div className="chatbot__msg-avatar">
-                <img src="/sunny-pandey.png" alt="" />
+                <span>🤖</span>
               </div>
               <div className="chatbot__msg-bubble chatbot__typing">
                 <span /><span /><span />
@@ -278,7 +239,7 @@ const Chatbot: FC = () => {
             ref={inputRef}
             type="text"
             className="chatbot__input"
-            placeholder="Type a message..."
+            placeholder="Ask about GenAI, skills, projects..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
