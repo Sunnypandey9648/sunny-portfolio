@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-  "start": "vite",
-  "dev": "vite",
-  "build": "tsc --noEmit && vite build",
-  "preview": "vite preview",
-  "typecheck": "tsc --noEmit"
-},
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "clsx": "^2.1.0",
     "framer-motion": "^11.0.8",
@@ -28,7 +28,6 @@
     "@types/react-dom": "^19.2.3",
     "@types/react-scroll": "^1.8.10",
     "@vitejs/plugin-react": "^4.2.1",
-    "gh-pages": "^6.3.0",
     "typescript": "^6.0.3",
     "vite": "^5.1.4"
   }
